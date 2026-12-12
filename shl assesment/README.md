@@ -12,7 +12,7 @@ $env:OPENAI_BASE_URL = "http://127.0.0.1:9/v1"
 python -m uvicorn app:app --host 0.0.0.0 --port $env:PORT
 ```
 
-The recommender uses local catalog retrieval and does not make runtime model calls. The enabled endpoint model IDs are `claude-haiku-5.5` for chat, `azure_ai/Microsoft-Decision-1` for decisions, and `text-embedding-3-small` for embeddings. No other model is used; this implementation does not require embeddings.
+The recommender retrieves candidates from the local catalog. When `OPENAI_API_KEY` and `OPENAI_BASE_URL` are set, it uses `azure_ai/Microsoft-Decision-1` to select among those candidates and `claude-haiku-5.5` to write the reply. If the endpoint is unavailable or unset, it falls back to deterministic local behavior. It makes no embedding calls, so `text-embedding-3-small` is not needed; no other model IDs are used.
 
 ## API
 

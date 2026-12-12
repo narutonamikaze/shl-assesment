@@ -10,7 +10,7 @@ The API rebuilds context from the full submitted message history on each request
 
 ## Models and retrieval
 
-The service makes no runtime model or embedding calls. This keeps startup independent of endpoint availability and makes the contract validator's dummy-key checks deterministic. If model calls are introduced later, the allowed IDs are `claude-haiku-5.5`, `azure_ai/Microsoft-Decision-1`, and `text-embedding-3-small`; no vector store or embedding model is needed for the current local search.
+Candidate retrieval stays local. When `OPENAI_API_KEY` and `OPENAI_BASE_URL` are configured, the decision model `azure_ai/Microsoft-Decision-1` selects among grounded candidates and `claude-haiku-5.5` writes the short reply. Calls have bounded timeouts and fall back to the deterministic response if the endpoint is unreachable or returns invalid output. The service does not use embeddings or a vector store, so it makes no embedding calls; `text-embedding-3-small` is the only allowed embedding model if that changes.
 
 ## Tradeoffs
 
